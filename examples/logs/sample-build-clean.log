@@ -1,0 +1,5 @@
+source ~/qnx800/qnxsdp-env.sh
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -c main.c -o main.o
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -o sensorhub main.o
+mkifs -v sensorhub.build sensorhub.ifs
+make: Leaving directory '/home/dev/sensorhub'

@@ -1,0 +1,10 @@
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -c main.c -o main.o
+main.c: In function 'main':
+main.c:48:5: warning: implicit declaration of function 'TimerSettime'; did you mean 'TimerSettime'? [-Wimplicit-function-declaration]
+qcc -Vgcc_ntoaarch64le -Wall -Wextra -O2 -o sensorhub main.o sensor.o
+/usr/lib/gcc/aarch64-nto-qnx/12/ld: sensor.o: in function `poll_sensor': undefined reference to `MsgSend'
+/usr/lib/gcc/aarch64-nto-qnx/12/ld: cannot find -lsensorhal: No such file or directory
+collect2: error: ld returned 1 exit status
+mkifs -v sensorhub.build sensorhub.ifs
+mkifs: Unable to open 'sensorhub' for input: No such file or directory
+make: *** [sensorhub] Error 1

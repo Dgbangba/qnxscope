@@ -1,0 +1,17 @@
+# sensorhub.build — mkifs IFS image (QNX 8.0, AArch64 QEMU)
+# Adjust the bootstrap/startup for your BSP or QEMU target per the
+# QNX SDP 8.0 Quick Start Guide, then: mkifs -v sensorhub.build sensorhub.ifs
+[image=0x80000000]
+[virtual=aarch64le,raw] .bootstrap = {
+    startup-aarch64-qemu
+    PATH=/proc/boot procnto-smp-instr
+}
+
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so.4 /usr/lib/libc.so.4
+    display_msg Starting sensorhub...
+    sensorhub &
+}
+
+[type=link] /usr/lib/libc.so.4 = libc.so.4
+[name=sensorhub] sensorhub
