@@ -26,7 +26,7 @@ Sources verified 5 Dec 2026: https://qnx.devpost.com/ · https://qnx.devpost.com
 
 **Category:** Developer Tooling & Host Tools
 
-**Built with:** Python 3 (standard library only), QNX SDP 8.0, qcc, mkifs, QEMU, ELF
+**Built with:** Python 3 (standard library only), ELF, QNX SDP 8.0 target formats (qcc target variants, mkifs build files)
 
 ### Inspiration
 
@@ -43,7 +43,7 @@ qnxscope is a zero-dependency Python CLI with four commands for QNX 8.0 developm
 
 ### How we built it
 
-Pure Python 3 standard library — the ELF parser is hand-written on `struct` so the tool runs anywhere Python 3.10+ exists, including mid-SDP-install. The QNX knowledge is encoded as data: the Neutrino API symbol table and runtime markers in `elf.py`, qcc/mkifs diagnostics and hints in `logparse.py`, SDP 8.0 target-variant currency in `project.py`, and Neutrino starter templates in `generate.py`. A 27-test unittest suite covers synthetic QNX-like and Linux-like ELF fixtures, real host binaries, log parsing, readiness scoring, generation, and CLI exit codes. The bundled `examples/sample-qnx-project` (a Neutrino message server) scores 100/100 under `check`, and its qcc-built binary is the `inspect` verification target.
+Pure Python 3 standard library — the ELF parser is hand-written on `struct` so the tool runs anywhere Python 3.10+ exists, including mid-SDP-install. The QNX knowledge is encoded as data: the Neutrino API symbol table and runtime markers in `elf.py`, qcc/mkifs diagnostics and hints in `logparse.py`, SDP 8.0 target-variant currency in `project.py`, and Neutrino starter templates in `generate.py`. A 27-test unittest suite covers synthetic QNX-like and Linux-like ELF fixtures, real host binaries, log parsing, readiness scoring, generation, and CLI exit codes. The bundled `examples/sample-qnx-project` (a Neutrino message server) scores 100/100 under `check`.
 
 ### Challenges we ran into
 
@@ -67,9 +67,9 @@ How much of "QNX support" lives in small, checkable signals: the absence of PT_I
 
 ### Evidence of QNX use (for reviewers)
 
-Host-tool route: qnxscope's functionality is specifically for building, analysing and verifying QNX 8.0 software — see `qnxscope/elf.py` (QNX ELF signals + Neutrino API table), `qnxscope/logparse.py` (qcc/mkifs diagnostics + SDP fix hints), `qnxscope/project.py` (SDP 8.0 readiness checks), `qnxscope/generate.py` (Neutrino starter generation), and `examples/sample-qnx-project/` (QNX 8.0 sample scoring 100/100). Demo video shows the tool on the host plus the sample running on QNX 8.0 under QEMU.
+Host-tool route: qnxscope's functionality is specifically for building, analysing and verifying QNX 8.0 software — see `qnxscope/elf.py` (QNX ELF signals + Neutrino API table), `qnxscope/logparse.py` (qcc/mkifs diagnostics + SDP fix hints), `qnxscope/project.py` (SDP 8.0 readiness checks), `qnxscope/generate.py` (Neutrino starter generation), and `examples/sample-qnx-project/` (QNX 8.0 sample scoring 100/100). The demo video is a host-tool demo: it shows real terminal runs of all four commands and the 27-test suite, and states plainly that no QEMU/SDP run is claimed. SDP/QEMU capture was not completed before the deadline, so this entry rests on the host-tool evidence above.
 
-**Try it:** public repo URL (added at submission) · **Video:** YouTube URL (added at submission)
+**Try it:** https://github.com/Dgbangba/qnxscope · **Video:** [PASTE PUBLIC YOUTUBE LINK HERE]
 
 ---
 
@@ -80,10 +80,10 @@ Record screen + voiceover (or captions). No copyrighted music; QNX/BlackBerry na
 | Time | Visual | Narration |
 |---|---|---|
 | 0:00–0:20 | Terminal, qnxscope banner | "QNX 8.0 is free now — but your first cross-compile will fail in predictable ways, and afterwards you can't easily prove your binary targets QNX. qnxscope fixes both, from your host." |
-| 0:20–0:55 | `inspect /bin/true --expect qnx` → likely-linux, FAIL; then `inspect ./sensorhub --expect qnx` → likely-qnx, PASS | "inspect parses the ELF and lists the evidence: a Linux loader and glibc markers reject the host binary; no interpreter, procnto strings and Neutrino API symbols pass the qcc-built QNX binary. Exit codes make it a CI gate." |
+| 0:20–0:55 | `inspect /bin/true --expect qnx` → likely-linux, FAIL (exit 1) | "inspect parses the ELF and lists the evidence: a Linux loader and glibc markers reject the host binary. Exit codes make it a CI gate." |
 | 0:55–1:20 | `check examples/sample-qnx-project` → 100/100; `gen` a starter | "check scores QNX 8.0 readiness — qcc targets, mkifs files, QNX APIs — and gen scaffolds a Neutrino message-passing starter in one command." |
 | 1:20–1:50 | `log examples/logs/sample-build.log` → diagnostics + hints | "When a build breaks, log turns qcc and mkifs output into structured diagnostics with fixes: source the SDP env, link with qcc, check the mkifs search path." |
-| 1:50–2:30 | QEMU booting QNX 8.0 IFS; sensorhub listening; client reply | "And the sample the tool generated and verified, running on QNX 8.0 under QEMU — message server up, client answered." |
+| 1:50–2:30 | Title card: host-tool demo, no QEMU/SDP run claimed | "This is a host-tool demo. No QEMU/SDP run is claimed in this video." |
 | 2:30–2:55 | README + test run (27 tests OK) | "Zero dependencies, 27 tests, JSON everywhere. qnxscope: generate, diagnose, verify — for QNX 8.0. Thanks for watching." |
 
 ---

@@ -75,9 +75,9 @@ Per the hackathon's Evidence of QNX use guidance, the QNX connection is in the t
 - **`qnxscope/logparse.py`** — parsers and fix hints specific to qcc `-Vgcc_nto*` variants, `qnxsdp-env.sh`, `$QNX_TARGET` library paths, and mkifs IFS failures.
 - **`qnxscope/project.py`** — readiness checks for QNX build structure (qcc, common.mk recursive make, mkifs `.build`), SDP 8.0 target-variant currency, and QNX header/API usage.
 - **`qnxscope/generate.py`** — emits QNX 8.0 starter code using the Neutrino message-passing API, a qcc Makefile, and an mkifs IFS template.
-- **`examples/sample-qnx-project/`** — a QNX 8.0 sample (Neutrino message server) that `check` scores 100/100 and whose qcc-built binary `inspect --expect qnx` verifies.
+- **`examples/sample-qnx-project/`** — a QNX 8.0 sample (Neutrino message server) that `check` scores 100/100 (the intended `inspect --expect qnx` verification target once built with qcc).
 
-Honesty note: `inspect`'s verdict is a documented heuristic over ELF signals (QNX and Linux share the ELF format); it always lists the signals behind the verdict so a developer can judge. The sample project's C code is compiled with qcc from QNX SDP 8.0 by the entrant (see `SUBMISSION.md` for the captured-evidence steps); qnxscope itself needs no QNX installation to run or to pass its tests.
+Honesty note: `inspect`'s verdict is a documented heuristic over ELF signals (QNX and Linux share the ELF format); it always lists the signals behind the verdict so a developer can judge. The demo video is a host-tool demo showing real terminal runs of all four commands and the 27-test suite; no QEMU/SDP run is claimed, and SDP/QEMU capture was not completed before the deadline — this entry rests on the host-tool evidence above. qnxscope itself needs no QNX installation to run or to pass its tests.
 
 ## Tests
 
